@@ -1,0 +1,19 @@
+write_blog_layout:
+  description: > 
+    write a blog outline for the topic of {topic} and the outline should be detailed
+    and SEO Friendly.
+  expected_output: >
+    A detailed easy to understand blog outline for the topic of {topic} and SEO Friendly.
+  agent: blog_layout_writer
+
+# 2
+check_blog_layout:
+  description: > 
+    Review and verify a blog post outline on the topic {topic}.
+    The outline should be detailed, comprehensive, and optimized for SEO.
+  expected_output: >
+    A clear, detailed, and SEO-friendly blog outline for the topic {topic}
+    that is easy to understand  
+context: ['write_blog_layout']
+agent: blog_layout_checker  
+

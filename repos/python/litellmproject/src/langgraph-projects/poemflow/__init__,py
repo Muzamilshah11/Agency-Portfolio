@@ -1,0 +1,24 @@
+from langgraph_projects.workflow import run_workflow
+
+def main():
+    """
+    Generate a poem based on today's current affairs and print it.
+    """
+    # Invoke the workflow to generate a poem on today's current affairs.
+    result = run_workflow.invoke(input={"topic": "today current affairs"})
+    poem = result.get("poem")
+    print("\nGenerated Poem:\n")
+    print(poem)
+    print("\n")
+
+def stream():
+    """
+    Stream events related to AI Agent Design Patterns.
+    """
+    for event in run_workflow.stream(input={"topic": "AI Agent Design Patterns"}):
+        print("\nEvent:")
+        print(event)
+        print("\n")
+
+if __name__ == '__main__':
+    main()
