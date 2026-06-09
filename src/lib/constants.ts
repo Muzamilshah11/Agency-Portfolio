@@ -17,19 +17,37 @@ export const SITE_CONFIG = {
   },
 } as const;
 
-export const NAV_LINKS = [
+export interface NavDropdown {
+  label: string
+  items: { href: string; label: string; description?: string }[]
+}
+
+export type NavItem =
+  | { href: string; label: string; dropdown?: never }
+  | { href?: never; label: string; dropdown: NavDropdown["items"] }
+
+export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/resume", label: "Resume" },
-  { href: "/projects", label: "Projects" },
-  { href: "/repos", label: "Repos" },
-  { href: "/research", label: "Research" },
+  {
+    label: "Work",
+    dropdown: [
+      { href: "/projects", label: "Projects", description: "Featured projects & case studies" },
+      { href: "/repos", label: "Repos", description: "All 47 repositories by category" },
+      { href: "/research", label: "Research", description: "Papers & publications" },
+    ],
+  },
   { href: "/services", label: "Services" },
   { href: "/expertmind", label: "ExpertMind AI" },
-  { href: "/complaints", label: "Complaints" },
-  { href: "/media", label: "Media" },
-  { href: "/contact", label: "Contact" },
-] as const;
+  {
+    label: "Connect",
+    dropdown: [
+      { href: "/contact", label: "Contact", description: "Get in touch & free quote" },
+      { href: "/media", label: "Media", description: "Videos, talks & press" },
+      { href: "/complaints", label: "Complaints", description: "Report an issue" },
+    ],
+  },
+] as const
 
 export const FOOTER_LINKS = {
   portfolio: [
