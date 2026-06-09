@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        .test { margin: 10px 0; padding: 10px; border-left: 4px solid #ccc; }
+        .success { border-color: #4CAF50; background: #f1f8f4; }
+        .error { border-color: #f44336; background: #fef1f0; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Login Test - Port 3001</h1>
+        <button onclick="testAdmin()">Test Admin Login</button>
+        <button onclick="testDistributor()">Test Distributor Login</button>
+        <button onclick="testSuperAdmin()">Test Super Admin Login</button>
+        <div id="results"></div>
+    </div>
+    
+    <script>
+        async function testLogin(email, password, role) {
+            const results = document.getElementById('results');
+            results.innerHTML += `<div class="test">Testing ${role}...</div>`;
+            
+            try {
+                const res = await fetch('http://localhost:3001/api/auth/callback/credentials', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, redirect: false, json: true })
+                });
+                
+                const data = await res.json();
+                
+                if (res.ok) {
+                    results.innerHTML += `<div class="test success">✅ ${role} login SUCCESS!</div>`;
+                } else {
+                    results.innerHTML += `<div class="test error">❌ ${role} login FAILED: ${JSON.stringify(data)}</div>`;
+                }
+            } catch (e) {
+                results.innerHTML += `<div class="test error">❌ ${role} ERROR: ${e.message}</div>`;
+            }
+        }
+        
+        function testAdmin() {
+            testLogin('admin@sdms.com', 'admin123', 'Admin');
+        }
+        
+        function testDistributor() {
+            testLogin('distributor@sdms.com', 'dist123', 'Distributor');
+        }
+        
+        function testSuperAdmin() {
+            testLogin('superadmin@sdms.com', 'superadmin123', 'Super Admin');
+        }
+    </script>
+</body>
+</html>

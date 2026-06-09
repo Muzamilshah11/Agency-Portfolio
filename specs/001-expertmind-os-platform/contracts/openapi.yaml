@@ -1,0 +1,357 @@
+openapi: "3.1.0"
+info:
+  title: ExpertMind OS API
+  version: "1.0.0"
+  description: REST API for ExpertMind OS — AI Agency & Portfolio Platform
+
+servers:
+  - url: https://expertmind-os.vercel.app/api
+    description: Production server
+  - url: http://localhost:3000/api
+    description: Local development
+
+paths:
+  /services:
+    get:
+      summary: List all services
+      tags: [Services]
+      responses:
+        "200":
+          description: List of services
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  services:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Service"
+
+  /tickets:
+    post:
+      summary: Create a new ticket
+      tags: [Tickets]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTicketInput"
+      responses:
+        "201":
+          description: Ticket created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketResponse"
+        "422":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+
+  /tickets/{id}:
+    get:
+      summary: Get ticket by ID
+      tags: [Tickets]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Ticket details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketDetail"
+        "404":
+          description: Ticket not found
+
+  /leads:
+    post:
+      summary: Submit a lead
+      tags: [Leads]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLeadInput"
+      responses:
+        "201":
+          description: Lead created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadResponse"
+
+  /proposals:
+    post:
+      summary: Generate AI proposal
+      tags: [Proposals]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                leadId:
+                  type: string
+                requirements:
+                  type: string
+      responses:
+        "200":
+          description: Proposal generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  proposal:
+                    type: string
+                  proposalUrl:
+                    type: string
+
+  /contact:
+    post:
+      summary: Submit contact message
+      tags: [Contact]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactMessageInput"
+      responses:
+        "201":
+          description: Message sent
+
+  /chatbot:
+    post:
+      summary: Send chatbot message
+      tags: [Chatbot]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                sessionId:
+                  type: string
+                attachments:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: Chatbot response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reply:
+                    type: string
+                  sessionId:
+                    type: string
+
+  /research/download/{id}:
+    get:
+      summary: Download research paper
+      tags: [Research]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: PDF file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  /webhooks/clerk:
+    post:
+      summary: Clerk webhook handler
+      tags: [Webhooks]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Webhook processed
+
+components:
+  schemas:
+    Service:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        order:
+          type: integer
+
+    CreateTicketInput:
+      type: object
+      required:
+        - title
+        - description
+        - submitterName
+        - submitterEmail
+        - departmentId
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 200
+        description:
+          type: string
+          minLength: 10
+          maxLength: 5000
+        submitterName:
+          type: string
+          minLength: 2
+          maxLength: 100
+        submitterEmail:
+          type: string
+          format: email
+        submitterPhone:
+          type: string
+        departmentId:
+          type: string
+
+    TicketResponse:
+      type: object
+      properties:
+        ticketId:
+          type: string
+        status:
+          type: string
+          enum: [OPEN, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED, REJECTED]
+        message:
+          type: string
+
+    TicketDetail:
+      type: object
+      properties:
+        ticketId:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        priority:
+          type: string
+        department:
+          type: string
+        assignedTo:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        timeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimelineEntry"
+
+    TimelineEntry:
+      type: object
+      properties:
+        fromStatus:
+          type: string
+          nullable: true
+        toStatus:
+          type: string
+        comment:
+          type: string
+          nullable: true
+        timestamp:
+          type: string
+          format: date-time
+
+    CreateLeadInput:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        company:
+          type: string
+        serviceInterest:
+          type: string
+        message:
+          type: string
+
+    LeadResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        message:
+          type: string
+
+    ContactMessageInput:
+      type: object
+      required:
+        - name
+        - email
+        - message
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        subject:
+          type: string
+        message:
+          type: string
+
+    ValidationError:
+      type: object
+      properties:
+        error:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string

@@ -1,0 +1,37 @@
+project:
+  name: TodoApp-PIAIC
+  version: 1.0.0
+  description: A full-stack Todo application with Better Auth and JWT
+
+specs:
+  directory: specs
+  format: markdown
+
+technology:
+  frontend:
+    framework: Next.js 16+
+    language: TypeScript
+    styling: Tailwind CSS
+    auth: Better Auth with JWT
+  backend:
+    framework: FastAPI
+    language: Python
+    orm: SQLModel
+    database: PostgreSQL (Neon)
+
+features:
+  - task-crud
+  - authentication
+
+endpoints:
+  - rest-api
+
+database:
+  schema:
+    - tasks
+
+ui:
+  components:
+    - TaskForm
+    - TaskItem
+    - TaskList

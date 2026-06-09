@@ -1,0 +1,39 @@
+{
+    "basics": {
+      "name": "Ahmed Khan",
+      "label": "Software Engineer",
+      "email": "ahmed.khan@example.com",
+      "phone": "+92 300 1234567",
+      "location": {
+        "city": "Karachi",
+        "country": "Pakistan"
+      },
+      "summary": "Experienced software engineer with expertise in building scalable web applications."
+    },
+    "education": [
+      {
+        "institution": "University of Karachi",
+        "area": "Computer Science",
+        "degree": "Bachelor of Science",
+        "startDate": "2014-09",
+        "endDate": "2018-06"
+      }
+    ],
+    "work": [
+      {
+        "company": "Tech Solutions Pvt Ltd",
+        "position": "Software Engineer",
+        "startDate": "2018-07",
+        "endDate": "2022-12",
+        "summary": "Developed and maintained web applications."
+      }
+    ],
+    "skills": [
+      {
+        "name": "Programming",
+        "level": "Advanced",
+        "keywords": ["Python", "JavaScript", "Java"]
+      }
+    ]
+  }
+  

@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: expertmind-db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: expertmind
+      POSTGRES_PASSWORD: expertmind_dev
+      POSTGRES_DB: expertmind_os
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U expertmind -d expertmind_os"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DOCKER_BUILD: "true"
+    container_name: expertmind-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DOCKER_BUILD: "true"
+      DATABASE_URL: postgresql://expertmind:expertmind_dev@postgres:5432/expertmind_os
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.local
+
+volumes:
+  postgres_data:

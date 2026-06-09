@@ -1,0 +1,23 @@
+[project]
+name = "openai-agent-sdk"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Muzamilshah11", email = "muzamils782@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "chainlit>=2.4.1",
+    "openai-agents>=0.0.4",
+    "python-dotenv>=1.0.1",
+]
+
+[project.scripts]
+openai-agent-sdk = "openai_agent_sdk:main"
+agent = "openai_agent_sdk.main1:run"
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
