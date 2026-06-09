@@ -236,10 +236,21 @@ function MobileNavItem({
 export function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const lastScroll = useRef(0)
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > NAVBAR_SCROLL_THRESHOLD)
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > NAVBAR_SCROLL_THRESHOLD)
+      if (y > NAVBAR_SCROLL_THRESHOLD) {
+        setHidden(y > lastScroll.current)
+      } else {
+        setHidden(false)
+      }
+      lastScroll.current = y
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -254,11 +265,10 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
+      animate={{ y: hidden ? -80 : 0 }}
+      transition={{ duration: 0.25, ease: "easeOut" }}
       className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
+        "fixed top-0 z-50 w-full transition-shadow duration-300",
         scrolled ? "glass-strong shadow-2xl" : "bg-transparent",
       )}
     >
