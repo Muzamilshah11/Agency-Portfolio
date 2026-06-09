@@ -1,1 +1,0 @@
-# Grade-checking-app
